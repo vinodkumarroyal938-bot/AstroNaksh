@@ -1,9 +1,11 @@
 import 'package:fluent_ui/fluent_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:jyotish/analysis.dart' show YogaRuleEngine;
 
 import '../../data/models.dart';
 import '../../logic/yoga_dosha_analyzer.dart';
 import '../../ui/utils/responsive_helper.dart';
+import '../styles.dart';
 import '../widgets/strength_meter.dart';
 
 class YogaDoshaScreen extends StatefulWidget {
@@ -16,6 +18,8 @@ class YogaDoshaScreen extends StatefulWidget {
 
 class _YogaDoshaScreenState extends State<YogaDoshaScreen> {
   int _currentIndex = 0;
+  String _yogaSearch = '';
+  String _yogaCategoryFilter = 'All';
   YogaDoshaAnalysisResult? _analysis;
   Object? _error;
 
@@ -33,8 +37,65 @@ class _YogaDoshaScreenState extends State<YogaDoshaScreen> {
     try {
       final result = YogaDoshaAnalyzer.analyze(widget.chartData);
       setState(() => _analysis = result);
+      _mergeJsonYogaRules(result);
     } catch (e) {
       setState(() => _error = e);
+    }
+  }
+
+  Future<void> _mergeJsonYogaRules(YogaDoshaAnalysisResult baseResult) async {
+    try {
+      final raw = await rootBundle.loadString(
+        'assets/data/classical_yoga_rules.json',
+      );
+      final rules = YogaRuleEngine.parseCatalog(raw);
+      final matches = const YogaRuleEngine().evaluate(
+        widget.chartData.baseChart,
+        rules,
+      );
+      if (!mounted || matches.isEmpty) return;
+
+      final existingNames = baseResult.yogas
+          .map((y) => y.name.toLowerCase().trim())
+          .toSet();
+      final extras = <BhangaResult>[];
+      for (final m in matches) {
+        final key = m.rule.name.toLowerCase().trim();
+        if (existingNames.contains(key)) continue;
+        existingNames.add(key);
+        final cite = m.rule.verseRef.isNotEmpty
+            ? '${m.rule.sourceText} · ${m.rule.verseRef}'
+            : m.rule.sourceText;
+        final planets = m.formingPlanets.isNotEmpty
+            ? 'Planets: ${m.formingPlanets.map((p) => p.displayName).join(', ')}\n'
+            : '';
+        extras.add(
+          BhangaResult(
+            name: m.rule.name,
+            description:
+                '${m.rule.description}${m.rule.benefits.isNotEmpty ? '\n\n${m.rule.benefits}' : ''}',
+            isActive: true,
+            cancellationReasons: ['$planets${m.explanation}'.trim()],
+            strength: 80.0,
+            status: 'Active',
+            manifestationPeriod: cite,
+            peakDashaLord: m.rule.category,
+          ),
+        );
+      }
+
+      if (extras.isEmpty) return;
+      setState(() {
+        _analysis = YogaDoshaAnalysisResult(
+          yogas: [...baseResult.yogas, ...extras],
+          doshas: baseResult.doshas,
+          overallScore: baseResult.overallScore,
+          qualityLabel: baseResult.qualityLabel,
+          qualityDescription: baseResult.qualityDescription,
+        );
+      });
+    } catch (_) {
+      // Keep base YogaService results if asset load fails.
     }
   }
 
@@ -307,9 +368,27 @@ class _YogaDoshaScreenState extends State<YogaDoshaScreen> {
       );
     }
 
-    // Group yogas by type
+    // Group yogas by type and apply search/category filters
+    final allTypes = <String>{'All'};
+    for (final y in yogas) {
+      allTypes.add(_getYogaType(y.name));
+    }
+    final filtered = yogas.where((y) {
+      final type = _getYogaType(y.name);
+      if (_yogaCategoryFilter != 'All' && type != _yogaCategoryFilter) {
+        return false;
+      }
+      if (_yogaSearch.isNotEmpty) {
+        final q = _yogaSearch.toLowerCase();
+        return y.name.toLowerCase().contains(q) ||
+            y.description.toLowerCase().contains(q) ||
+            y.cancellationReasons.any((r) => r.toLowerCase().contains(q));
+      }
+      return true;
+    }).toList();
+
     final groupedYogas = <String, List<BhangaResult>>{};
-    for (final yoga in yogas) {
+    for (final yoga in filtered) {
       final type = _getYogaType(yoga.name);
       groupedYogas.putIfAbsent(type, () => []);
       groupedYogas[type]!.add(yoga);
@@ -321,22 +400,47 @@ class _YogaDoshaScreenState extends State<YogaDoshaScreen> {
         Card(
           backgroundColor: Colors.green.withValues(alpha: 0.1),
           child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(FluentIcons.info, color: Colors.green),
-                const SizedBox(width: 12),
-                const Expanded(
-                  child: Text(
-                    'Yogas are auspicious planetary combinations that bring positive results in various areas of life.',
-                    style: TextStyle(fontSize: 13),
-                  ),
+                Row(
+                  children: [
+                    Icon(FluentIcons.search, color: Colors.green, size: 15),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextBox(
+                        placeholder:
+                            'Search classical yogas, planets, or results (${yogas.length} detected)...',
+                        onChanged: (v) => setState(() => _yogaSearch = v.trim()),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: allTypes.map((cat) {
+                    return ToggleButton(
+                      checked: _yogaCategoryFilter == cat,
+                      onChanged: (v) {
+                        if (v) setState(() => _yogaCategoryFilter = cat);
+                      },
+                      child: Text(cat, style: const TextStyle(fontSize: 12)),
+                    );
+                  }).toList(),
                 ),
               ],
             ),
           ),
         ),
         const SizedBox(height: 16),
+        if (groupedYogas.isEmpty)
+          const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: Text('No yogas match your filter.')),
+          ),
         ...groupedYogas.entries.map((entry) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -344,7 +448,7 @@ class _YogaDoshaScreenState extends State<YogaDoshaScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  entry.key,
+                  '${entry.key} (${entry.value.length})',
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -837,7 +941,7 @@ class _YogaDoshaScreenState extends State<YogaDoshaScreen> {
     String dashaLord, {
     required bool isYoga,
   }) {
-    final color = isYoga ? const Color(0xFF1976D2) : Colors.purple;
+    final color = isYoga ? AppStyles.neutralColor : AppStyles.lavenderTone;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(

@@ -104,9 +104,9 @@ class _EclipseCalculationsScreenState extends State<EclipseCalculationsScreen> {
 
   Color _getEclipseColor(EclipseType type) {
     if (type.name.contains('Solar')) {
-      return const Color(0xFFD4AF37); // Cosmic Gold
+      return AppStyles.primaryColor;
     } else {
-      return const Color(0xFF4B0082); // Deep Purple
+      return AppStyles.lavenderTone;
     }
   }
 

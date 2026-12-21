@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:drift/drift.dart' as drift;
 import 'package:fluent_ui/fluent_ui.dart' hide Colors;
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jyotish/core.dart';
@@ -40,6 +41,7 @@ import 'chart/tabs/kp_tab.dart';
 import 'chart/tabs/pro_lab_hub_tab.dart';
 import 'chart/tabs/strength_tab.dart';
 import 'chart/tabs/vargas_tab.dart';
+import 'chart/tabs/workbench_tab.dart';
 import 'comparison/chart_comparison_screen.dart';
 import 'predictions/event_timing_screen.dart';
 import 'predictions/life_predictions_screen.dart';
@@ -54,6 +56,9 @@ import 'strength/shadbala_screen.dart';
 import 'styles.dart';
 import 'tools/ayanamsa_sandbox_screen.dart';
 import 'tools/birth_time_rectifier_screen.dart';
+import 'tools/chart_research_screen.dart';
+import 'tools/classical_chakras_screen.dart';
+import 'tools/mundane_astrology_screen.dart';
 import 'tools/sarvatobhadra_screen.dart';
 import 'utils/responsive_helper.dart';
 import 'widgets/celestial_share_card.dart';
@@ -192,7 +197,9 @@ class _ChartScreenState extends ConsumerState<ChartScreen> {
       },
     );
     if (mounted) {
-      setState(() => _chartDataFuture = future);
+      setState(() {
+        _chartDataFuture = future;
+      });
     } else {
       _chartDataFuture = future;
     }
@@ -720,6 +727,17 @@ class _ChartScreenState extends ConsumerState<ChartScreen> {
             title: const Text('Planet Details'),
             body: _buildBody((data) => DetailsTab(data: data)),
           ),
+          PaneItem(
+            icon: const Icon(FluentIcons.view_dashboard),
+            title: const Text('Workbench'),
+            body: _buildBody(
+              (data) => WorkbenchTab(
+                data: data,
+                style: _style,
+                onJumpToDestination: _navigateTo,
+              ),
+            ),
+          ),
           PaneItemHeader(header: const Text('Timing')),
           PaneItem(
             icon: const Icon(FluentIcons.timer),
@@ -786,7 +804,98 @@ class _ChartScreenState extends ConsumerState<ChartScreen> {
     // The NavigationPane already collapses to its own menu button in
     // [PaneDisplayMode.minimal], so a parallel Material Drawer would render a
     // second, competing hamburger and swallow the back button.
-    return content;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyK, control: true): () =>
+            _showQuickJumpPalette(context),
+        const SingleActivator(LogicalKeyboardKey.keyK, meta: true): () =>
+            _showQuickJumpPalette(context),
+      },
+      child: Focus(autofocus: true, child: content),
+    );
+  }
+
+  Future<void> _showQuickJumpPalette(BuildContext context) async {
+    final entries = <(String, String, VoidCallback)>[
+      ('D-1 Rashi', 'Tab', () => setState(() => _currentIndex = 0)),
+      ('Vargas (D-1..D-108)', 'Tab', () => setState(() => _currentIndex = 1)),
+      ('Planet Details & Sphutas', 'Tab', () => setState(() => _currentIndex = 2)),
+      ('Jyotish Workbench', 'Tab', () => setState(() => _currentIndex = 3)),
+      ('Dasha Periods (15 Systems)', 'Tab', () => setState(() => _currentIndex = 4)),
+      ('Life Predictions', 'Tab', () => setState(() => _currentIndex = 5)),
+      ('Daily Rashiphal', 'Tab', () => setState(() => _currentIndex = 6)),
+      ('Ayurveda', 'Tab', () => setState(() => _currentIndex = 7)),
+      ('Lal Kitab', 'Tab', () => setState(() => _currentIndex = 8)),
+      ('Pro Lab Hub', 'Tab', () => setState(() => _currentIndex = 9)),
+      ('KP System', 'Tab', () => setState(() => _currentIndex = 10)),
+      ('Planetary Strength', 'Tab', () => setState(() => _currentIndex = 11)),
+      for (final group in _analysisGroups)
+        for (final dest in group.destinations)
+          (
+            dest.title,
+            group.title,
+            () => _navigateTo(dest.key),
+          ),
+    ];
+
+    var query = '';
+    await showDialog<void>(
+      context: context,
+      builder: (dialogCtx) => StatefulBuilder(
+        builder: (dialogCtx, setDialogState) {
+          final filtered = entries.where((e) {
+            if (query.isEmpty) return true;
+            final q = query.toLowerCase();
+            return e.$1.toLowerCase().contains(q) ||
+                e.$2.toLowerCase().contains(q);
+          }).toList();
+
+          return ContentDialog(
+            title: const Text('Quick Jump (Ctrl+K)'),
+            content: SizedBox(
+              width: 440,
+              height: 360,
+              child: Column(
+                children: [
+                  TextBox(
+                    autofocus: true,
+                    placeholder: 'Search tabs, chakras, yogas, research, tools...',
+                    prefix: const Padding(
+                      padding: EdgeInsets.only(left: 8),
+                      child: Icon(FluentIcons.search, size: 14),
+                    ),
+                    onChanged: (v) => setDialogState(() => query = v.trim()),
+                  ),
+                  const SizedBox(height: 10),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: filtered.length,
+                      itemBuilder: (ctx, i) {
+                        final item = filtered[i];
+                        return ListTile(
+                          title: Text(item.$1),
+                          subtitle: Text(item.$2),
+                          onPressed: () {
+                            Navigator.pop(dialogCtx);
+                            item.$3();
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              Button(
+                onPressed: () => Navigator.pop(dialogCtx),
+                child: const Text('Close'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   Widget _buildAnalysisLink(String key, String title, IconData icon) {
@@ -865,6 +974,21 @@ class _ChartScreenState extends ConsumerState<ChartScreen> {
         'sarvatobhadra',
         'Sarvatobhadra Chakra',
         FluentIcons.grid_view_medium,
+      ),
+      _AnalysisDestination(
+        'classical-chakras',
+        'Classical Chakras (Kota/Sanghatta/Kurma)',
+        FluentIcons.compass_n_w,
+      ),
+      _AnalysisDestination(
+        'chart-research',
+        'Research Mode (Cross-Chart)',
+        FluentIcons.search,
+      ),
+      _AnalysisDestination(
+        'mundane',
+        'Mundane Astrology (Ingresses)',
+        FluentIcons.globe,
       ),
       _AnalysisDestination(
         'jaimini',
@@ -1015,6 +1139,12 @@ class _ChartScreenState extends ConsumerState<ChartScreen> {
         return CareerAnalysisScreen(chartData: chartData);
       case 'sarvatobhadra':
         return SarvatobhadraScreen(chartData: chartData);
+      case 'classical-chakras':
+        return ClassicalChakrasScreen(chartData: chartData);
+      case 'chart-research':
+        return ChartResearchScreen(activeChart: chartData);
+      case 'mundane':
+        return const MundaneAstrologyScreen();
       case 'yoga-dosha':
         return YogaDoshaScreen(chartData: chartData);
       case 'planetary-maitri':
@@ -1363,6 +1493,9 @@ class _ChartScreenState extends ConsumerState<ChartScreen> {
       'sudarshan-chakra': 'Triple wheel Lagna-Moon-Sun',
       'career-analysis': 'D-10 Dashamsha vocation & themes',
       'sarvatobhadra': '81-pada Nakshatra transit chakra',
+      'classical-chakras': 'Kota, Sanghatta & Kurma Chakras',
+      'chart-research': 'Test Yogas & placements across charts',
+      'mundane': 'Sankrantis, Ardra Pravesha & New Year',
       'jaimini': 'Atmakaraka & Karakamsa',
       'yoga-dosha': 'Auspicious yogas & doshas',
       'planetary-maitri': 'Natural & temporal friendship',
@@ -1409,9 +1542,9 @@ class _ChartScreenState extends ConsumerState<ChartScreen> {
     const items = [
       (index: 0, label: 'Rashi', icon: FluentIcons.contact_card),
       (index: 1, label: 'Vargas', icon: FluentIcons.grid_view_large),
-      (index: 3, label: 'Dasha', icon: FluentIcons.timer),
-      (index: 4, label: 'Insights', icon: FluentIcons.heart),
-      (index: 8, label: 'Pro Lab', icon: FluentIcons.analytics_view),
+      (index: 4, label: 'Dasha', icon: FluentIcons.timer),
+      (index: 5, label: 'Insights', icon: FluentIcons.heart),
+      (index: 9, label: 'Pro Lab', icon: FluentIcons.analytics_view),
     ];
 
     return Container(
@@ -1438,7 +1571,7 @@ class _ChartScreenState extends ConsumerState<ChartScreen> {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? accent.withValues(alpha: 0.14)
-                        : const Color(0x00000000),
+                        : const Color.fromARGB(0, 0, 0, 0),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Column(

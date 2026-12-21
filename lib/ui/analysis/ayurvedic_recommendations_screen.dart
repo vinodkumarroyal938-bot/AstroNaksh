@@ -163,17 +163,17 @@ class _AyurvedicRecommendationsScreenState
                     _buildProgressBar(
                       label: 'Vata (Air & Ether)',
                       percentage: _profile.vataPercentage,
-                      color: const Color(0xFF2196F3), // Blue
+                      color: AppStyles.neutralColor, // Blue
                     ),
                     _buildProgressBar(
                       label: 'Pitta (Fire & Water)',
                       percentage: _profile.pittaPercentage,
-                      color: const Color(0xFFF44336), // Red
+                      color: AppStyles.maleficColor, // Red
                     ),
                     _buildProgressBar(
                       label: 'Kapha (Earth & Water)',
                       percentage: _profile.kaphaPercentage,
-                      color: const Color(0xFF4CAF50), // Green
+                      color: AppStyles.beneficColor, // Green
                     ),
                     const SizedBox(height: 24),
                     const Divider(),
@@ -216,7 +216,7 @@ class _AyurvedicRecommendationsScreenState
             Expander(
               header: const Row(
                 children: [
-                  Icon(FluentIcons.eat_drink, color: Color(0xFF4CAF50)),
+                  Icon(FluentIcons.eat_drink, color: AppStyles.beneficColor),
                   SizedBox(width: 12),
                   Text(
                     'Dietary Guidelines (Favor)',
@@ -226,7 +226,7 @@ class _AyurvedicRecommendationsScreenState
               ),
               content: _buildBulletList(
                 _profile.dietaryRecommendations,
-                const Color(0xFF4CAF50),
+                AppStyles.beneficColor,
               ),
             ),
             const SizedBox(height: 12),
@@ -234,7 +234,7 @@ class _AyurvedicRecommendationsScreenState
             Expander(
               header: const Row(
                 children: [
-                  Icon(FluentIcons.blocked2, color: Color(0xFFF44336)),
+                  Icon(FluentIcons.blocked2, color: AppStyles.maleficColor),
                   SizedBox(width: 12),
                   Text(
                     'Foods to Avoid / Limit',
@@ -244,7 +244,7 @@ class _AyurvedicRecommendationsScreenState
               ),
               content: _buildBulletList(
                 _profile.avoidedFoods,
-                const Color(0xFFF44336),
+                AppStyles.maleficColor,
               ),
             ),
             const SizedBox(height: 12),
@@ -252,7 +252,7 @@ class _AyurvedicRecommendationsScreenState
             Expander(
               header: const Row(
                 children: [
-                  Icon(FluentIcons.calendar, color: Color(0xFF2196F3)),
+                  Icon(FluentIcons.calendar, color: AppStyles.neutralColor),
                   SizedBox(width: 12),
                   Text(
                     'Lifestyle & Daily Routine',
@@ -262,7 +262,7 @@ class _AyurvedicRecommendationsScreenState
               ),
               content: _buildBulletList(
                 _profile.lifestyleRecommendations,
-                const Color(0xFF2196F3),
+                AppStyles.neutralColor,
               ),
             ),
             const SizedBox(height: 12),

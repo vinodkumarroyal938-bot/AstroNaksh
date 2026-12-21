@@ -175,12 +175,9 @@ class _PDFReportScreenState extends ConsumerState<PDFReportScreen> {
 
   Future<void> _pickLogo() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.image,
-        allowMultiple: false,
-      );
-      if (result != null && result.files.single.path != null) {
-        final path = result.files.single.path!;
+      final files = await FilePicker.pickFiles(type: FileType.image);
+      final path = files.isNotEmpty ? files.first.path : null;
+      if (path != null) {
         final file = File(path);
         final bytes = await file.readAsBytes();
         setState(() {

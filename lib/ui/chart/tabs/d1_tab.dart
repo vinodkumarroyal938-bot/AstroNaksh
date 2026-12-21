@@ -5,6 +5,7 @@ import 'package:jyotish/core.dart' as j;
 import 'package:jyotish/strength.dart';
 
 import '../../../core/chart_customization.dart';
+import '../../../core/ephemeris_manager.dart';
 import '../../../core/settings_provider.dart';
 import '../../../data/models.dart';
 import '../../../logic/planetary_aspect_service.dart';
@@ -51,6 +52,44 @@ class D1Tab extends ConsumerStatefulWidget {
 class _D1TabState extends ConsumerState<D1Tab> {
   int _selectedHouseIndex = 1;
   bool _showBhavaChalit = false;
+  bool _showTransitOverlay = false;
+  Map<int, List<String>> _transitMap = const {};
+  DateTime? _lastTransitDate;
+
+  Future<void> _refreshTransits() async {
+    try {
+      await EphemerisManager.ensureEphemerisData();
+      final loc = j.GeographicLocation(
+        latitude: widget.data.birthData.location.latitude,
+        longitude: widget.data.birthData.location.longitude,
+        altitude: 0,
+        timezone: widget.data.birthData.timezone.isEmpty
+            ? 'Asia/Kolkata'
+            : widget.data.birthData.timezone,
+      );
+      final tChart = await EphemerisManager.jyotish.calculateVedicChart(
+        dateTime: widget.timelineCurrentDate,
+        location: loc,
+      );
+      final map = <int, List<String>>{};
+      tChart.planets.forEach((planet, info) {
+        final signNum = (info.longitude / 30).floor() % 12 + 1;
+        map.putIfAbsent(signNum, () => []).add('${_shortPlanetName(planet)}*');
+      });
+      final raSign = (tChart.rahu.longitude / 30).floor() % 12 + 1;
+      final keSign = (tChart.ketu.longitude / 30).floor() % 12 + 1;
+      map.putIfAbsent(raSign, () => []).add('Ra*');
+      map.putIfAbsent(keSign, () => []).add('Ke*');
+      if (mounted) {
+        setState(() {
+          _transitMap = map;
+          _lastTransitDate = widget.timelineCurrentDate;
+        });
+      }
+    } catch (_) {
+      // Leave transit overlay empty if ephemeris lookup fails.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,9 +106,18 @@ class _D1TabState extends ConsumerState<D1Tab> {
     final bhavaChalit = _showBhavaChalit
         ? BhavaChalitService().calculateBhavaChalit(widget.data.baseChart)
         : null;
-    final displayPlanetsMap = bhavaChalit == null
+    final baseDisplayMap = bhavaChalit == null
         ? planetsMap
         : _buildChalitPlanetsMap(bhavaChalit, ascSign);
+    if (_showTransitOverlay &&
+        (_lastTransitDate == null ||
+            _lastTransitDate!.difference(widget.timelineCurrentDate).inDays.abs() >=
+                1)) {
+      _refreshTransits();
+    }
+    final displayPlanetsMap = _showTransitOverlay && _transitMap.isNotEmpty
+        ? _mergeTransitOverlay(baseDisplayMap, _transitMap)
+        : baseDisplayMap;
     final aspects = PlanetaryAspectService.calculateAspects(
       widget.data.baseChart,
       includeNodes: chartSettings.includeNodesInAspects,
@@ -146,6 +194,24 @@ class _D1TabState extends ConsumerState<D1Tab> {
                           color: AppStyles.lavenderTone,
                         ),
                       _buildChalitModeToggle(context, accent),
+                      ToggleButton(
+                        checked: _showTransitOverlay,
+                        onChanged: (v) {
+                          setState(() => _showTransitOverlay = v);
+                          if (v) _refreshTransits();
+                        },
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(FluentIcons.globe, size: 12),
+                            SizedBox(width: AppStyles.spacingXS),
+                            Text(
+                              'Gochar Overlay',
+                              style: TextStyle(fontSize: 11.5),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -339,7 +405,7 @@ class _D1TabState extends ConsumerState<D1Tab> {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppStyles.radius2XLarge),
           border: Border.all(color: accent.withValues(alpha: 0.22), width: 1),
         ),
         child: RepaintBoundary(
@@ -478,6 +544,20 @@ class _D1TabState extends ConsumerState<D1Tab> {
         ],
       ),
     );
+  }
+
+  Map<int, List<String>> _mergeTransitOverlay(
+    Map<int, List<String>> natal,
+    Map<int, List<String>> transit,
+  ) {
+    final merged = <int, List<String>>{};
+    for (var sign = 1; sign <= 12; sign++) {
+      merged[sign] = [
+        ...(natal[sign] ?? const []),
+        ...(transit[sign] ?? const []),
+      ];
+    }
+    return merged;
   }
 
   Map<int, List<String>> _buildChalitPlanetsMap(

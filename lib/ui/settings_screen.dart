@@ -764,14 +764,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   Button(
                     onPressed: () async {
                       try {
-                        final result = await FilePicker.platform.pickFiles(
+                        final files = await FilePicker.pickFiles(
                           type: FileType.image,
-                          allowMultiple: false,
                         );
-                        if (result != null &&
-                            result.files.single.path != null) {
+                        final path = files.isNotEmpty ? files.first.path : null;
+                        if (path != null) {
                           setState(() {
-                            _settings.brandLogoPath = result.files.single.path!;
+                            _settings.brandLogoPath = path;
                           });
                         }
                       } catch (error) {
@@ -1578,18 +1577,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _exportLocalBackup() async {
     try {
-      final result = await FilePicker.platform.saveFile(
+      final dbFile = await ref.read(backupServiceProvider).getDatabaseFile();
+      if (!dbFile.existsSync()) {
+        throw Exception('Database file not found at ${dbFile.path}');
+      }
+      final bytes = await dbFile.readAsBytes();
+      final result = await FilePicker.saveFile(
         dialogTitle: 'Export Local Backup',
         fileName: 'astronaksh_backup.db',
         type: FileType.any,
+        bytes: bytes,
       );
-      if (result == null) return;
-      await ref.read(backupServiceProvider).backupLocal(result);
-      if (!mounted) return;
+      if (result == null || !mounted) return;
       _notify(
         'Backup Successful',
         InfoBarSeverity.success,
-        detail: 'Database exported to: $result',
+        detail: 'Database exported to: ${result.toFilePath()}',
       );
     } catch (error) {
       _notify('Backup Failed', InfoBarSeverity.error, detail: '$error');
@@ -1598,12 +1601,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _restoreLocalBackup() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final files = await FilePicker.pickFiles(
         dialogTitle: 'Select Backup File to Restore',
         type: FileType.any,
-        allowMultiple: false,
       );
-      final path = result?.files.single.path;
+      final path = files.isNotEmpty ? files.first.path : null;
       if (path == null || !mounted) return;
 
       final confirmed = await _confirmDestructive(
@@ -1647,9 +1649,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   /// Muted body-text colour that stays legible in both light and dark themes.
   Color _secondaryText(BuildContext context) {
-    return FluentTheme.of(context).brightness == Brightness.dark
-        ? const Color(0xFFB3B3B3)
-        : const Color(0xFF5A5A5A);
+    return AppStyles.mutedTextOf(context);
   }
 
   String _formatEnumName(String name) {

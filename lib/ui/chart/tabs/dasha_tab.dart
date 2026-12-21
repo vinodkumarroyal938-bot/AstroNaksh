@@ -1,11 +1,14 @@
 import 'package:fluent_ui/fluent_ui.dart' hide Colors;
 import 'package:flutter/material.dart' as m;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jyotish/systems.dart'
+    show DashaApplicabilityService, ExtendedDashaService;
 
 import '../../../core/chart_customization.dart';
 import '../../../core/settings_provider.dart';
 import '../../../data/models.dart';
 import '../chart_helpers.dart';
+import 'extended_dasha_view.dart';
 
 class DashaTab extends ConsumerWidget {
   const DashaTab({
@@ -25,56 +28,53 @@ class DashaTab extends ConsumerWidget {
     final chartSettings =
         ref.watch(settingsProvider).asData?.value.chartSettings ??
         ChartCustomization();
+    final eligibilityMap = {
+      for (final e in const DashaApplicabilityService().evaluateAll(
+        data.baseChart,
+      ))
+        e.systemName: e,
+    };
 
     return Column(
       children: [
-        // Tab bar for selecting dasha type
+        // Compact pill tab bar for all 15 Dasha systems
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             children: [
-              _buildDashaTabButton(
-                context: context,
-                label: 'Vimshottari',
-                icon: FluentIcons.timeline_progress,
-                index: 0,
-              ),
-              const SizedBox(width: 8),
-              _buildDashaTabButton(
-                context: context,
-                label: 'Yogini',
-                icon: FluentIcons.flow,
-                index: 1,
-              ),
-              const SizedBox(width: 8),
-              _buildDashaTabButton(
-                context: context,
-                label: 'Chara',
-                icon: FluentIcons.rotate,
-                index: 2,
-              ),
-              const SizedBox(width: 8),
-              _buildDashaTabButton(
-                context: context,
-                label: 'Ashtottari',
-                icon: FluentIcons.table,
-                index: 3,
-              ),
-              const SizedBox(width: 8),
-              _buildDashaTabButton(
-                context: context,
-                label: 'Kalachakra',
-                icon: FluentIcons.sync,
-                index: 4,
-              ),
-              const SizedBox(width: 8),
-              _buildDashaTabButton(
-                context: context,
-                label: 'Narayana',
-                icon: FluentIcons.sync_occurence,
-                index: 5,
-              ),
+              for (final entry in const [
+                (0, 'Vimshottari', FluentIcons.timeline_progress),
+                (1, 'Yogini', FluentIcons.flow),
+                (2, 'Chara', FluentIcons.rotate),
+                (3, 'Ashtottari', FluentIcons.table),
+                (4, 'Kalachakra', FluentIcons.sync),
+                (5, 'Narayana', FluentIcons.sync_occurence),
+              ]) ...[
+                _buildDashaTabButton(
+                  context: context,
+                  label: entry.$2,
+                  icon: entry.$3,
+                  index: entry.$1,
+                ),
+                const SizedBox(width: 6),
+              ],
+              for (var i = 0; i < ExtendedDashaService.systemNames.length; i++) ...[
+                _buildDashaTabButton(
+                  context: context,
+                  label: ExtendedDashaService.systemNames[i],
+                  icon: FluentIcons.clock,
+                  index: 6 + i,
+                  isApplicable:
+                      eligibilityMap[ExtendedDashaService.systemNames[i]]
+                          ?.isApplicable ??
+                      false,
+                  tooltip:
+                      eligibilityMap[ExtendedDashaService.systemNames[i]]
+                          ?.reason,
+                ),
+                const SizedBox(width: 6),
+              ],
             ],
           ),
         ),
@@ -82,7 +82,10 @@ class DashaTab extends ConsumerWidget {
         // Content based on selected tab
         Expanded(
           child: IndexedStack(
-            index: dashaTabIndex,
+            index: dashaTabIndex.clamp(
+              0,
+              5 + ExtendedDashaService.systemNames.length,
+            ),
             children: [
               _buildVimshottariDashaContent(
                 context,
@@ -98,6 +101,8 @@ class DashaTab extends ConsumerWidget {
               _buildAshtottariDashaContent(context, data.dashaData.ashtottari),
               _buildKalachakraDashaContent(context, data.dashaData.kalachakra),
               _buildNarayanaDashaContent(context, data.dashaData.narayana),
+              for (final name in ExtendedDashaService.systemNames)
+                ExtendedDashaView(systemName: name, chartData: data),
             ],
           ),
         ),
@@ -110,32 +115,42 @@ class DashaTab extends ConsumerWidget {
     required String label,
     required IconData icon,
     required int index,
+    bool isApplicable = false,
+    String? tooltip,
   }) {
     final isSelected = dashaTabIndex == index;
     final accentColor = FluentTheme.of(context).accentColor;
 
-    return HoverButton(
+    final button = HoverButton(
       onPressed: () => onDashaTabChanged(index),
       builder: (context, states) {
         return Container(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 12),
           decoration: BoxDecoration(
-            color: isSelected ? accentColor : accentColor.withAlpha(20),
-            borderRadius: BorderRadius.circular(8),
+            color: isSelected ? accentColor : accentColor.withAlpha(18),
+            borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: isSelected ? accentColor : accentColor.withAlpha(50),
-              width: 1,
+              color: isSelected
+                  ? accentColor
+                  : isApplicable
+                  ? m.Colors.green
+                  : accentColor.withAlpha(50),
+              width: isApplicable && !isSelected ? 1.5 : 1,
             ),
           ),
-          child: Column(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                icon,
-                color: isSelected ? m.Colors.white : accentColor,
-                size: 20,
+                isApplicable ? FluentIcons.check_mark : icon,
+                color: isSelected
+                    ? m.Colors.white
+                    : isApplicable
+                    ? m.Colors.green
+                    : accentColor,
+                size: 13,
               ),
-              const SizedBox(height: 4),
+              const SizedBox(width: 6),
               Text(
                 label,
                 style: TextStyle(
@@ -149,6 +164,7 @@ class DashaTab extends ConsumerWidget {
         );
       },
     );
+    return tooltip == null ? button : Tooltip(message: tooltip, child: button);
   }
 
   Widget _buildVimshottariDashaContent(
@@ -1365,3 +1381,4 @@ class _DashaPeriodAdapter {
   final DateTime endDate;
   final double periodYears;
 }
+

@@ -50,10 +50,50 @@ class AppStyles {
   static const Color warningColor = Color(0xFFD99B26); // Saffron Amber
   static const Color lavenderTone = Color(0xFF8B7CF6); // Soft Violet
 
-  // Spacing
-  static const double cardPadding = 16.0;
-  static const double sectionSpacing = 24.0;
-  static const double elementSpacing = 12.0;
+  // Spacing (Fluent 2 4px grid)
+  static const double spacingXXS = 2.0;
+  static const double spacingXS = 4.0;
+  static const double spacingS = 8.0;
+  static const double spacingM = 12.0;
+  static const double spacingL = 16.0;
+  static const double spacingXL = 20.0;
+  static const double spacingXXL = 24.0;
+  static const double spacingXXXL = 32.0;
+  static const double cardPadding = spacingL;
+  static const double sectionSpacing = spacingXXL;
+  static const double elementSpacing = spacingM;
+
+  // Border Radii (Fluent 2 scale)
+  static const double radiusSmall = 2.0;
+  static const double radiusMedium = 4.0;
+  static const double radiusLarge = 6.0;
+  static const double radiusXLarge = 8.0;
+  static const double radius2XLarge = 12.0;
+  static const double radius3XLarge = 16.0;
+  static const double radiusPill = 9999.0;
+
+  // Stroke Widths (Fluent 2 scale)
+  static const double strokeThin = 1.0;
+  static const double strokeThick = 2.0;
+
+  /// Fluent 2 two-layer elevation shadow (ambient + key) for levels
+  /// 2, 4, 8, 16, 28, or 64.
+  static List<BoxShadow> fluentShadow(BuildContext context, int level) {
+    final dark = isDark(context);
+    final ambient = dark ? const Color(0x3D000000) : const Color(0x1F000000);
+    final key = dark ? const Color(0x47000000) : const Color(0x24000000);
+    BoxShadow l(Color c, double dy, double blur) =>
+        BoxShadow(color: c, offset: Offset(0, dy), blurRadius: blur);
+    return switch (level) {
+      2 => [l(ambient, 0, 2), l(key, 1, 2)],
+      4 => [l(ambient, 0, 2), l(key, 2, 4)],
+      8 => [l(ambient, 0, 2), l(key, 4, 8)],
+      16 => [l(ambient, 0, 2), l(key, 8, 16)],
+      28 => [l(ambient, 0, 8), l(key, 14, 28)],
+      64 => [l(ambient, 0, 8), l(key, 32, 64)],
+      _ => [l(ambient, 0, 2), l(key, 2, 4)],
+    };
+  }
 
   // Current theme mode (legacy fallback for non-context callers)
   static AppThemeMode currentThemeMode = AppThemeMode.dark;

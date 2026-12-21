@@ -330,7 +330,7 @@ class StrengthTab extends StatelessWidget {
                                                   ? m.Colors.orange
                                                   : m.Colors.red,
                                               borderRadius:
-                                                  BorderRadius.circular(3),
+                                                  BorderRadius.circular(AppStyles.radiusMedium),
                                             ),
                                           ),
                                         ),
@@ -396,7 +396,7 @@ class StrengthTab extends StatelessWidget {
                                                 40,
                                               ),
                                               borderRadius:
-                                                  BorderRadius.circular(3),
+                                                  BorderRadius.circular(AppStyles.radiusMedium),
                                             ),
                                           ),
                                           FractionallySizedBox(
@@ -407,7 +407,7 @@ class StrengthTab extends StatelessWidget {
                                                   context,
                                                 ).accentColor,
                                                 borderRadius:
-                                                    BorderRadius.circular(3),
+                                                    BorderRadius.circular(AppStyles.radiusMedium),
                                               ),
                                             ),
                                           ),

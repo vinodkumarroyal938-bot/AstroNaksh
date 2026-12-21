@@ -98,7 +98,9 @@ class ProLabHubTab extends StatelessWidget {
                               height: 40,
                               decoration: BoxDecoration(
                                 color: dest.color.withValues(alpha: 0.14),
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(
+                                  AppStyles.radiusXLarge,
+                                ),
                                 border: Border.all(
                                   color: dest.color.withValues(alpha: 0.3),
                                 ),

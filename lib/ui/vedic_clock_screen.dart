@@ -201,22 +201,20 @@ class _VedicClockScreenState extends State<VedicClockScreen> {
     return Container(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF1E1035), Color(0xFF281446), Color(0xFF120A24)],
+          colors: [
+            AppStyles.accentColor,
+            AppStyles.darkSurfaceElevated,
+            AppStyles.darkBackground,
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppStyles.radius3XLarge),
         border: Border.all(
           color: AppStyles.primaryColor.withValues(alpha: 0.35),
-          width: 1.2,
+          width: AppStyles.strokeThin,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        boxShadow: AppStyles.fluentShadow(context, 16),
       ),
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
       child: Row(
@@ -228,7 +226,7 @@ class _VedicClockScreenState extends State<VedicClockScreen> {
               gradient: LinearGradient(
                 colors: [
                   AppStyles.primaryColor.withValues(alpha: 0.3),
-                  const Color(0xFF7B2CBF).withValues(alpha: 0.3),
+                  AppStyles.lavenderTone.withValues(alpha: 0.3),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,

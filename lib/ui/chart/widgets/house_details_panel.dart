@@ -207,7 +207,7 @@ class HouseDetailsPanel extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: AppStyles.spacingL),
 
       // Occupying Planets
       Text('Planets in House', style: theme.typography.bodyStrong),
@@ -240,7 +240,7 @@ class HouseDetailsPanel extends StatelessWidget {
               )
               .toList(),
         ),
-      const SizedBox(height: 14),
+      const SizedBox(height: AppStyles.spacingL),
 
       // Cusp details (only for Rashi/D1)
       if (divisionalChart == null && cuspDegStr.isNotEmpty) ...[
@@ -267,7 +267,7 @@ class HouseDetailsPanel extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppStyles.spacingL),
       ],
 
       // House Significations

@@ -613,8 +613,9 @@ class _InputScreenState extends ConsumerState<InputScreen> {
                                                 signed: true,
                                               ),
                                           validator: (value) {
-                                            if (!_useManualCoordinates)
+                                            if (!_useManualCoordinates) {
                                               return null;
+                                            }
                                             if (value == null ||
                                                 value.isEmpty) {
                                               return 'Required';
@@ -646,8 +647,9 @@ class _InputScreenState extends ConsumerState<InputScreen> {
                                                 signed: true,
                                               ),
                                           validator: (value) {
-                                            if (!_useManualCoordinates)
+                                            if (!_useManualCoordinates) {
                                               return null;
+                                            }
                                             if (value == null ||
                                                 value.isEmpty) {
                                               return 'Required';

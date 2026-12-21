@@ -824,6 +824,16 @@ class DivisionalChartService {
         // `part` runs 0-59, so `% 12` wraps the count back into the zodiac.
         return (signIndex + part) % 12;
 
+      case DivisionalChartType.d81: // Navamsha-Navamsha (D9 × D9)
+        // Continuous 81-fold harmonic division across the zodiac.
+        final part = (degreeInSign / (30 / 81)).floor(); // 0-80
+        return (signIndex * 81 + part) % 12;
+
+      case DivisionalChartType.d108: // Ashtottaramsha (D9 × D12)
+        // Continuous 108-fold harmonic division across the zodiac.
+        final part = (degreeInSign / (30 / 108)).floor(); // 0-107
+        return (signIndex * 108 + part) % 12;
+
       case DivisionalChartType.d150: // Nadi Amsa
         // D150: 150th division for micro-level analysis
         // Rules:
@@ -993,4 +1003,135 @@ class DivisionalChartService {
     final ratio = ((degree - spanStart) / spanWidth).clamp(0.0, 1.0);
     return ratio * 30.0;
   }
+
+  static const _pushkaraNavamshasByElement = <int, List<int>>{
+    // Fire (0,4,8): 7th and 9th navamsha (1-indexed: 7, 9 -> 0-indexed: 6, 8)
+    0: [6, 8],
+    // Earth (1,5,9): 3rd and 5th navamsha (0-indexed: 2, 4)
+    1: [2, 4],
+    // Air (2,6,10): 6th and 8th navamsha (0-indexed: 5, 7)
+    2: [5, 7],
+    // Water (3,7,11): 1st and 3rd navamsha (0-indexed: 0, 2)
+    3: [0, 2],
+  };
+
+  static const _pushkaraBhagaDegrees = <double>[
+    21.0, // Aries
+    14.0, // Taurus
+    18.0, // Gemini
+    8.0, // Cancer
+    19.0, // Leo
+    9.0, // Virgo
+    24.0, // Libra
+    11.0, // Scorpio
+    23.0, // Sagittarius
+    14.0, // Capricorn
+    19.0, // Aquarius
+    9.0, // Pisces
+  ];
+
+  /// Checks whether [longitude] falls in a Pushkara Navamsha and/or
+  /// Pushkara Bhaga (exact auspicious degree ±[bhagaOrbDegrees]).
+  PushkaraInfo getPushkaraInfo(
+    double longitude, {
+    double bhagaOrbDegrees = 1.0,
+  }) {
+    final normalized = ((longitude % 360.0) + 360.0) % 360.0;
+    final signIndex = (normalized / 30.0).floor() % 12;
+    final degInSign = normalized % 30.0;
+    final navamshaIndex = (degInSign / (30.0 / 9.0)).floor().clamp(0, 8);
+    final element = signIndex % 4;
+    final isPushkaraNavamsha = _pushkaraNavamshasByElement[element]!.contains(
+      navamshaIndex,
+    );
+    final bhagaDegree = _pushkaraBhagaDegrees[signIndex];
+    final isPushkaraBhaga = (degInSign - bhagaDegree).abs() <= bhagaOrbDegrees;
+
+    return PushkaraInfo(
+      signIndex: signIndex,
+      navamshaNumber: navamshaIndex + 1,
+      isPushkaraNavamsha: isPushkaraNavamsha,
+      isPushkaraBhaga: isPushkaraBhaga,
+      pushkaraBhagaDegree: bhagaDegree,
+    );
+  }
+
+  /// Returns the Amsha index and classical presiding deity/nature for
+  /// [longitude] inside divisional chart [type].
+  AmshaInfo getAmshaInfo(DivisionalChartType type, double longitude) {
+    const shastiamshaDeities = [
+      'Ghora', 'Rakshasa', 'Deva', 'Kubera', 'Yaksha', 'Kinnara',
+      'Bhrashta', 'Kulaghna', 'Garala', 'Vahni', 'Maya', 'Purishaka',
+      'Apampati', 'Marut', 'Kala', 'Sarpa', 'Amrita', 'Indu',
+      'Mridu', 'Komala', 'Heramba', 'Brahma', 'Vishnu', 'Maheshwara',
+      'Deva', 'Ardra', 'Kalinasha', 'Kshiteesha', 'Kamalakara', 'Gulika',
+      'Mrityu', 'Kala', 'Davagni', 'Ghora', 'Yama', 'Kantaka',
+      'Sudha', 'Amrita', 'Purnachandra', 'Vishadagdha', 'Kulanasha',
+      'Vamshakshaya', 'Utpata', 'Kala', 'Saumya', 'Komala', 'Shitala',
+      'Karaladamshtra', 'Chandramukhi', 'Praveena', 'Kalapavaka', 'Dandayudha',
+      'Nirmala', 'Saumya', 'Krura', 'Atishitala', 'Amrita', 'Payodhi',
+      'Bhramana', 'Chandrarekha',
+    ];
+    const dwadashamshaDeities = ['Ganesha', 'Ashwini Kumars', 'Yama', 'Sarpa'];
+    const drekkanaDeities = ['Narada', 'Agastya', 'Durvasa'];
+    const navamshaTypes = ['Deva', 'Manushya', 'Rakshasa'];
+    const horaDeities = ['Devas (Sun)', 'Pitris (Moon)'];
+
+    final norm = ((longitude % 360) + 360) % 360;
+    final degInSign = norm % 30;
+    final totalParts = type.divisions;
+    final index = (degInSign / (30.0 / totalParts))
+        .floor()
+        .clamp(0, totalParts - 1);
+
+    final deity = switch (type) {
+      DivisionalChartType.d2 => degInSign < 15 ? horaDeities[0] : horaDeities[1],
+      DivisionalChartType.d3 => drekkanaDeities[(degInSign / 10).floor().clamp(0, 2)],
+      DivisionalChartType.d9 => navamshaTypes[index % 3],
+      DivisionalChartType.d12 => dwadashamshaDeities[index % 4],
+      DivisionalChartType.d60 => shastiamshaDeities[index % 60],
+      _ => 'Amsha #${index + 1}',
+    };
+
+    return AmshaInfo(
+      type: type,
+      amshaIndex: index + 1,
+      totalAmshas: totalParts,
+      deity: deity,
+    );
+  }
+}
+
+/// Classical Amsha index and presiding deity metadata for a varga placement.
+class AmshaInfo {
+  const AmshaInfo({
+    required this.type,
+    required this.amshaIndex,
+    required this.totalAmshas,
+    required this.deity,
+  });
+
+  final DivisionalChartType type;
+  final int amshaIndex;
+  final int totalAmshas;
+  final String deity;
+}
+
+/// Pushkara Navamsha and Pushkara Bhaga status for an ecliptic longitude.
+class PushkaraInfo {
+  const PushkaraInfo({
+    required this.signIndex,
+    required this.navamshaNumber,
+    required this.isPushkaraNavamsha,
+    required this.isPushkaraBhaga,
+    required this.pushkaraBhagaDegree,
+  });
+
+  final int signIndex;
+  final int navamshaNumber;
+  final bool isPushkaraNavamsha;
+  final bool isPushkaraBhaga;
+  final double pushkaraBhagaDegree;
+
+  bool get isPushkara => isPushkaraNavamsha || isPushkaraBhaga;
 }

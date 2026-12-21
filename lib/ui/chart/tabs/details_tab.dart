@@ -1,5 +1,6 @@
 import 'package:fluent_ui/fluent_ui.dart' hide Colors;
 import 'package:flutter/material.dart' as m;
+import 'package:jyotish/systems.dart' show SphutaService;
 
 import '../../../data/models.dart';
 import '../../utils/responsive_helper.dart';
@@ -552,7 +553,108 @@ class DetailsTab extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: 16),
+          _buildClassicalSphutasCard(context),
         ],
+      ),
+    );
+  }
+
+  Widget _buildClassicalSphutasCard(BuildContext context) {
+    final report = const SphutaService().calculate(data.baseChart);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Classical Sphutas & Prarabdha Graha',
+              style: FluentTheme.of(context).typography.subtitle,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Prarabdha Graha: ${report.prarabdhaGraha.displayName} — ${report.prarabdhaNote}',
+              style: FluentTheme.of(context).typography.caption,
+            ),
+            const SizedBox(height: 12),
+            Table(
+              columnWidths: const {
+                0: FlexColumnWidth(1.6),
+                1: FlexColumnWidth(1.0),
+                2: FlexColumnWidth(1.1),
+                3: FlexColumnWidth(1.2),
+              },
+              children: [
+                TableRow(
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        color: FluentTheme.of(
+                          context,
+                        ).resources.dividerStrokeColorDefault,
+                      ),
+                    ),
+                  ),
+                  children: const [
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 6),
+                      child: Text(
+                        'Sphuta',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 6),
+                      child: Text(
+                        'Sign',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 6),
+                      child: Text(
+                        'Longitude',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 6),
+                      child: Text(
+                        'Nakshatra',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+                for (final p in report.points)
+                  TableRow(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Text(
+                          p.name,
+                          style: const TextStyle(fontWeight: FontWeight.w500),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Text(p.rashi.name),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Text(p.formattedDegree),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Text(p.nakshatraName),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

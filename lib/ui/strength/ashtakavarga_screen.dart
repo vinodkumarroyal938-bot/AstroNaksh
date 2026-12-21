@@ -735,9 +735,9 @@ class _AshtakavargaScreenState extends State<AshtakavargaScreen> {
               ),
             ),
             children: [
-              const TableRow(
-                decoration: BoxDecoration(color: Color(0x0A000000)),
-                children: [
+              TableRow(
+                decoration: BoxDecoration(color: AppStyles.elevatedSurfaceOf(context)),
+                children: const [
                   Padding(
                     padding: EdgeInsets.all(8.0),
                     child: Text(
@@ -811,9 +811,9 @@ class _AshtakavargaScreenState extends State<AshtakavargaScreen> {
               ),
             ),
             children: [
-              const TableRow(
-                decoration: BoxDecoration(color: Color(0x0A000000)),
-                children: [
+              TableRow(
+                decoration: BoxDecoration(color: AppStyles.elevatedSurfaceOf(context)),
+                children: const [
                   Padding(
                     padding: EdgeInsets.all(8.0),
                     child: Text(
@@ -991,9 +991,9 @@ class _AshtakavargaScreenState extends State<AshtakavargaScreen> {
         ),
         children: [
           // Header
-          const TableRow(
-            decoration: BoxDecoration(color: Color(0x0A000000)),
-            children: [
+          TableRow(
+            decoration: BoxDecoration(color: AppStyles.elevatedSurfaceOf(context)),
+            children: const [
               Padding(
                 padding: EdgeInsets.all(8.0),
                 child: Text(
@@ -1215,15 +1215,17 @@ class _AshtakavargaScreenState extends State<AshtakavargaScreen> {
                                       children: [
                                         Text(
                                           _signNames[signIndex],
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.bold,
                                             color: Colors.white,
                                             shadows: [
                                               Shadow(
-                                                offset: Offset(0, 1),
+                                                offset: const Offset(0, 1),
                                                 blurRadius: 2,
-                                                color: Color(0x73000000),
+                                                color: Colors.black.withValues(
+                                                  alpha: 0.45,
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -1320,16 +1322,16 @@ class _AshtakavargaScreenState extends State<AshtakavargaScreen> {
                                                 MainAxisAlignment.center,
                                             children: [
                                               _legendDot(
-                                                const Color(0xfff87171),
+                                                AppStyles.maleficColor,
                                               ), // Red
                                               _legendDot(
-                                                const Color(0xfffbbf24),
+                                                AppStyles.warningColor,
                                               ), // Amber
                                               _legendDot(
-                                                const Color(0xff2dd4bf),
+                                                AppStyles.neutralColor,
                                               ), // Teal
                                               _legendDot(
-                                                const Color(0xff10b981),
+                                                AppStyles.beneficColor,
                                               ), // Emerald
                                             ],
                                           ),
@@ -1440,28 +1442,28 @@ class _AshtakavargaScreenState extends State<AshtakavargaScreen> {
                   ),
                   const SizedBox(height: 8),
                   _buildLegendRow(
-                    const Color(0xfff87171),
+                    AppStyles.maleficColor,
                     isBhinna
                         ? 'Critical Strength (Points < 3) - Represents low planetary support.'
                         : 'Critical Strength (Points < 20) - Represents low overall support for the sign.',
                   ),
                   const SizedBox(height: 6),
                   _buildLegendRow(
-                    const Color(0xfffbbf24),
+                    AppStyles.warningColor,
                     isBhinna
                         ? 'Average Strength (Points 3-4) - Represents standard support.'
                         : 'Average Strength (Points 20-25) - Represents standard support.',
                   ),
                   const SizedBox(height: 6),
                   _buildLegendRow(
-                    const Color(0xff2dd4bf),
+                    AppStyles.neutralColor,
                     isBhinna
                         ? 'Good Strength (Points 5-6) - Highly favorable houses.'
                         : 'Good Strength (Points 26-28) - Favorable houses with robust backing.',
                   ),
                   const SizedBox(height: 6),
                   _buildLegendRow(
-                    const Color(0xff10b981),
+                    AppStyles.beneficColor,
                     isBhinna
                         ? 'Exceptional Strength (Points > 6) - Outstanding planetary power.'
                         : 'Exceptional Strength (Points > 28) - Extremely powerful houses.',

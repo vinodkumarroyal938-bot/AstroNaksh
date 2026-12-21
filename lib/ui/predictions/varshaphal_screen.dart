@@ -11,6 +11,7 @@ import '../../core/utils/formatters.dart';
 import '../../data/models.dart';
 import '../../logic/varshaphal_system.dart';
 import '../../ui/utils/responsive_helper.dart';
+import '../styles.dart';
 import '../widgets/chart_widget.dart';
 
 class _CombinedVarshaphalData {
@@ -330,9 +331,11 @@ class _VarshaphalScreenState extends ConsumerState<VarshaphalScreen> {
               6: FlexColumnWidth(1.5),
             },
             children: [
-              const TableRow(
-                decoration: BoxDecoration(color: Color(0xFFF0F0F0)),
-                children: [
+              TableRow(
+                decoration: BoxDecoration(
+                  color: AppStyles.elevatedSurfaceOf(context),
+                ),
+                children: const [
                   Padding(padding: EdgeInsets.all(4), child: Text('Planet')),
                   Padding(padding: EdgeInsets.all(4), child: Text('Ksh')),
                   Padding(padding: EdgeInsets.all(4), child: Text('Uch')),

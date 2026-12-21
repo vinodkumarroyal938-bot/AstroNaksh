@@ -3,6 +3,7 @@ import 'package:jyotish/panchanga.dart';
 
 import '../../../core/utils/formatters.dart';
 import '../../../logic/panchang_service.dart';
+import '../styles.dart';
 import 'panchang_helpers.dart';
 
 /// Tab 3: Muhurta
@@ -127,9 +128,7 @@ class PanchangMuhurtaTab extends StatelessWidget {
             child: Text(
               'No Shubha Choghadiya windows for this date.',
               style: TextStyle(
-                color: FluentTheme.of(context).brightness == Brightness.dark
-                    ? const Color(0xFFB3B3B3)
-                    : const Color(0xFF5A5A5A),
+                color: AppStyles.mutedTextOf(context),
               ),
             ),
           )
@@ -141,7 +140,7 @@ class PanchangMuhurtaTab extends StatelessWidget {
                 title: '${c.name} (${c.isDay ? 'Day' : 'Night'})',
                 time: '${c.startTime} - ${c.endTime}',
                 icon: FluentIcons.accept,
-                color: const Color(0xFF2E7D32),
+                color: AppStyles.beneficColor,
                 description:
                     'Shubha Choghadiya - favourable for auspicious '
                     'undertakings.',
@@ -159,7 +158,7 @@ class PanchangMuhurtaTab extends StatelessWidget {
                 time:
                     '${AppFormatters.formatTime(p.startTime)} - ${AppFormatters.formatTime(p.endTime)}',
                 icon: p.isAuspicious ? FluentIcons.accept : FluentIcons.warning,
-                color: p.isAuspicious ? const Color(0xFF2E7D32) : Colors.orange,
+                color: p.isAuspicious ? AppStyles.beneficColor : AppStyles.warningColor,
                 description:
                     '${p.isAuspicious ? 'Auspicious' : 'Avoid major auspicious works'} • Tithi ${p.tithiNumber}, Nakshatra ${p.nakshatraNumber}',
               ),

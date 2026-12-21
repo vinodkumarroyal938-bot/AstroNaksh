@@ -519,7 +519,7 @@ class _LifePredictionsScreenState extends State<LifePredictionsScreen> {
 
   Color _getScoreColor(int score) {
     if (score >= 86) return Colors.green;
-    if (score >= 71) return const Color(0xFF8BC34A); // Light Green
+    if (score >= 71) return AppStyles.beneficColor; // Light Green
     if (score >= 56) return Colors.orange;
     return Colors.red;
   }
@@ -535,7 +535,7 @@ class _LifePredictionsScreenState extends State<LifePredictionsScreen> {
       case 'Exalted':
         return Colors.green;
       case 'Own Sign':
-        return const Color(0xFF4CAF50);
+        return AppStyles.beneficColor;
       case 'Friendly Sign':
         return Colors.blue;
       case 'Neutral Sign':
