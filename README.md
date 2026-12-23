@@ -1,7 +1,7 @@
-# ✨ AstroNaksh
+# ✨ Jyotish Aura
 
 <p align="center">
-  <img src="Astronaksh.png" alt="AstroNaksh Logo" width="200">
+  <img src="Astronaksh.png" alt="Jyotish Aura — based on AstroNaksh" width="200">
 </p>
 
 **A Comprehensive Vedic Astrology & KP System Desktop & Web Application**
@@ -20,7 +20,7 @@ Built with Flutter, powered by precision astronomical calculations, and designed
 
 ## 🎯 What is AstroNaksh?
 
-**AstroNaksh** is a modern, open-source application that brings the profound wisdom of Vedic astrology and the precision of the KP System to your desktop and browser.
+**Jyotish Aura** is a Vedic astrology experience based on the open-source AstroNaksh project that brings the profound wisdom of Vedic astrology and the precision of the KP System to your desktop and browser.
 
 ### Mission
 Our goal is to democratize access to authentic Vedic astrological knowledge by preserving tradition while embracing modern precision technology.
@@ -45,7 +45,7 @@ Vedic Astrology, known as **Jyotish**, is one of the oldest astrological systems
 ## 📚 Table of Contents
 - [Features & Statistics](#-features--statistics)
 - [Accuracy & Performance](#-accuracy--performance)
-- [Why AstroNaksh?](#-why-astronaksh)
+- [Why Jyotish Aura?](#-why-astronaksh)
 - [System Requirements](#-system-requirements)
 - [Installation](#-installation)
 - [Usage Guide](#-usage-guide)
@@ -99,7 +99,7 @@ Vedic Astrology, known as **Jyotish**, is one of the oldest astrological systems
 
 ## 🚀 Why AstroNaksh?
 
-| Feature | AstroNaksh | Other Apps |
+| Feature | Jyotish Aura foundation | Other Apps |
 |---------|-----------|------------|
 | **Price** | ✅ Free & Open Source | ❌ Often subscription-based |
 | **Privacy** | ✅ 100% Local / On-device | ❌ Cloud-based data sharing |
@@ -134,7 +134,7 @@ Vedic Astrology, known as **Jyotish**, is one of the oldest astrological systems
 ### Steps
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/SV-stark/AstroNaksh.git
+   git clone https://github.com/vinodkumarroyal938-bot/AstroNaksh.git
    cd AstroNaksh
    ```
 2. **Install dependencies**
