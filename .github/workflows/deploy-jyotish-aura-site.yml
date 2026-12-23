@@ -36,9 +36,14 @@ jobs:
           test -s website/app.js
           grep -q 'styles.css' website/index.html
           grep -q 'app.js' website/index.html
+          grep -q 'id="plans"' website/index.html
+          grep -q 'id="faq"' website/index.html
+          grep -q 'Object.assign(translations.hi' website/app.js
+          grep -q 'Object.assign(translations.kn' website/app.js
+          grep -q 'Object.assign(translations.te' website/app.js
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
     environment:
       name: github-pages
