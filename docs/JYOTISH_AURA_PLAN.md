@@ -3,15 +3,13 @@
 Jyotish Aura is a cross-platform Vedic astrology and numerology application based on the existing AstroNaksh Flutter project.
 
 ## Product direction
-
-- Platforms: Android and responsive Web (shared Flutter codebase).
+- Platforms: Android and responsive Web (shared Flutter codebase), plus a standalone public website.
 - Visual identity: royal purple, warm gold, deep ink backgrounds, accessible contrast.
-- Languages: English foundation, followed by Hindi and Kannada; Telugu can follow after translation review.
+- Languages: English, Hindi, Kannada and Telugu.
 - Membership: free core experience with optional premium features. Entitlements must be enforced by a trusted backend before any paid release.
 - Privacy: keep birth profiles and chart calculations on-device by default. Any optional AI request must clearly disclose what data is sent and obtain consent.
 
 ## Existing foundation verified
-
 - Flutter application with Android and Web platform folders.
 - Vedic chart and KP calculation capabilities documented by the upstream project.
 - Bundled Jyotish calculation package and Swiss Ephemeris assets.
@@ -20,20 +18,24 @@ Jyotish Aura is a cross-platform Vedic astrology and numerology application base
 ## Delivery phases
 
 ### Phase 1 — Identity and platform baseline
-- [x] Create dedicated `feature/jyotish-aura-branding` branch.
+- [x] Create dedicated branding branch.
 - [x] Set application title to Jyotish Aura in Flutter.
-- [x] Update Android launcher label.
-- [x] Update Web page title, metadata, PWA name and theme colors.
-- [x] Rebrand the repository README and add Android build instructions.
+- [x] Update Android launcher label and Web metadata.
+- [x] Rebrand repository README and add Android build instructions.
 - [ ] Replace launcher and web icons with approved Jyotish Aura artwork.
 - [ ] Run Flutter formatting, static analysis and Android/Web release builds.
 
-### Phase 2 — User experience
-- [ ] Audit current routes and screens before changing navigation.
-- [ ] Apply a consistent purple-and-gold design system.
-- [ ] Build a responsive dashboard for Android phones, tablets and desktop browsers.
-- [ ] Add clear first-run onboarding and birth-profile management.
-- [ ] Provide accessible typography and localization infrastructure.
+### Phase 2 — Website and user experience
+- [x] Create responsive Jyotish Aura public website.
+- [x] Add English, Hindi, Kannada and Telugu website translations.
+- [x] Add royal-purple and warm-gold responsive dashboard preview.\n- [x] Add journey overview, free/premium roadmap, FAQ and project CTA sections.\n- [x] Persist website language and theme preferences locally.\n- [x] Add keyboard navigation, focus states, reduced-motion support and social metadata.
+- [x] Add GitHub Pages deployment workflow with a pull-request validation gate.
+- [x] Audit existing Flutter entry point, routes, settings persistence and dashboard/birth-input screens before localization changes.
+- [ ] Add automated localization and browser interaction tests.\n- [ ] Verify the website in desktop and mobile browsers before publishing.
+- [x] Add persisted English/Hindi/Kannada/Telugu locale selection and Flutter framework localization delegates.
+- [ ] Migrate app-owned strings into reviewed ARB translations; see `docs/APP_LOCALIZATION.md`.
+- [ ] Add first-run onboarding and birth-profile management.
+- [ ] Run browser smoke tests and Flutter platform builds.
 
 ### Phase 3 — Astrology experience
 - [ ] Connect existing chart calculations to a guided birth-chart flow.
@@ -45,7 +47,7 @@ Jyotish Aura is a cross-platform Vedic astrology and numerology application base
 ### Phase 4 — AI and language
 - [ ] Design opt-in AI explanations that do not replace the calculation engine.
 - [ ] Minimize personal birth data sent to external services; avoid sending it unless required and consented to.
-- [ ] Add Hindi and Kannada translations, then Telugu after review.
+- [ ] Connect reviewed translations to the Flutter app.
 - [ ] Include a non-AI/offline fallback for core chart features.
 
 ### Phase 5 — Membership and release
@@ -56,8 +58,7 @@ Jyotish Aura is a cross-platform Vedic astrology and numerology application base
 - [ ] Produce signed Android release artifacts and deploy the Web build after testing.
 
 ## Release safeguards
-
-- Preserve upstream GPL-3.0 license notices and comply with its source-distribution requirements for derivative releases.
+- Preserve upstream GPL-3.0 license notices and comply with source-distribution requirements for derivative releases.
 - Never promise that astrology predicts health, financial, legal or other high-stakes outcomes.
 - Do not launch payments until entitlement verification, refund handling and store compliance are implemented.
 - Do not claim that an APK or hosted website is ready until a reproducible build and smoke test succeed.

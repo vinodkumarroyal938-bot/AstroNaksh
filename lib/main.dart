@@ -3,10 +3,12 @@ import 'dart:io';
 
 import 'package:fluent_ui/fluent_ui.dart';
 import 'package:flutter_acrylic/flutter_acrylic.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
 import 'core/app_environment.dart';
+import 'core/app_locale.dart';
 import 'core/router.dart';
 import 'core/settings_provider.dart';
 import 'ui/styles.dart';
@@ -39,6 +41,7 @@ class _AstroNakshAppState extends ConsumerState<AstroNakshApp> {
   Future<void> _initApp() async {
     try {
       await AppEnvironment.initialize(_appArgs);
+      await AppLocaleController.initialize();
 
       tz.initializeTimeZones();
 
@@ -84,35 +87,47 @@ class _AstroNakshAppState extends ConsumerState<AstroNakshApp> {
 
     final settingsAsync = ref.watch(settingsProvider);
 
-    return settingsAsync.when(
-      loading: () => const FluentApp(
-        home: ScaffoldPage(content: Center(child: ProgressRing())),
-      ),
-      error: (err, stack) {
-        AppEnvironment.log('Error loading settings: $err\\n$stack');
-        return FluentApp.router(
+    return ValueListenableBuilder<Locale>(
+      valueListenable: AppLocaleController.locale,
+      builder: (context, locale, _) => settingsAsync.when(
+        loading: () => const FluentApp(
+          home: ScaffoldPage(content: Center(child: ProgressRing())),
+        ),
+        error: (err, stack) {
+          AppEnvironment.log('Error loading settings: $err\\n$stack');
+          return FluentApp.router(
+            title: 'Jyotish Aura',
+            themeMode: ThemeMode.system,
+            theme: AppStyles.lightTheme,
+            darkTheme: AppStyles.darkTheme,
+            routerConfig: router,
+            locale: locale,
+            debugShowCheckedModeBanner: false,
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocaleController.supportedLocales,
+          );
+        },
+        data: (settings) => FluentApp.router(
           title: 'Jyotish Aura',
-          themeMode: ThemeMode.system,
+          themeMode: settings.themeMode,
           theme: AppStyles.lightTheme,
-          darkTheme: AppStyles.darkTheme,
+          darkTheme: settings.chartSettings.useOledDark
+              ? AppStyles.oledTheme
+              : AppStyles.darkTheme,
           routerConfig: router,
           debugShowCheckedModeBanner: false,
-        );
-      },
-      data: (settings) => FluentApp.router(
-        title: 'Jyotish Aura',
-        themeMode: settings.themeMode,
-        theme: AppStyles.lightTheme,
-        darkTheme: settings.chartSettings.useOledDark
-            ? AppStyles.oledTheme
-            : AppStyles.darkTheme,
-        routerConfig: router,
-        debugShowCheckedModeBanner: false,
-        localizationsDelegates: const [
-          DefaultMaterialLocalizations.delegate,
-          DefaultWidgetsLocalizations.delegate,
-        ],
-        supportedLocales: const [Locale('en', 'US')],
+          locale: locale,
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocaleController.supportedLocales,
+        ),
       ),
     );
   }

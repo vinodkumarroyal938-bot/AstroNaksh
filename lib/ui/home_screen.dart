@@ -252,7 +252,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'AstroNaksh',
+                'Jyotish Aura',
                 style: AppStyles.displayStyle(
                   context,
                   fontSize: isMobile ? 24 : 28,
