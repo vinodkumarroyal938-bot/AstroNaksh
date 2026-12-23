@@ -6,7 +6,7 @@ A responsive, static website and dashboard preview for Jyotish Aura.
 - Responsive desktop, tablet and mobile layouts.
 - English, Hindi, Kannada and Telugu interface translations.
 - Royal-purple and warm-gold visual system with optional light theme.
-- Interactive language selector, mobile navigation and theme switch.
+- Interactive language selector, mobile navigation and theme switch with saved preferences.\n- Journey overview, free/premium roadmap, FAQ and GitHub project links.\n- Keyboard skip link, focus indicators, reduced-motion support and social metadata.\n- Translated content for the added sections in all four supported website languages.
 - No backend, account, payment or AI service is connected.
 - Sample Panchang content is clearly marked as illustrative.
 
