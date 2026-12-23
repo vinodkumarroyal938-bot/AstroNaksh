@@ -4,9 +4,11 @@ import 'dart:io';
 import 'package:fluent_ui/fluent_ui.dart';
 import 'package:flutter_acrylic/flutter_acrylic.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:timezone/data/latest.dart' as tz;
 
 import 'core/app_environment.dart';
+import 'core/app_locale.dart';
 import 'core/router.dart';
 import 'core/settings_provider.dart';
 import 'ui/styles.dart';
@@ -39,6 +41,7 @@ class _AstroNakshAppState extends ConsumerState<AstroNakshApp> {
   Future<void> _initApp() async {
     try {
       await AppEnvironment.initialize(_appArgs);
+      await AppLocaleController.initialize();
 
       tz.initializeTimeZones();
 
@@ -84,7 +87,9 @@ class _AstroNakshAppState extends ConsumerState<AstroNakshApp> {
 
     final settingsAsync = ref.watch(settingsProvider);
 
-    return settingsAsync.when(
+    return ValueListenableBuilder<Locale>(
+      valueListenable: AppLocaleController.locale,
+      builder: (context, locale, _) => settingsAsync.when(
       loading: () => const FluentApp(
         home: ScaffoldPage(content: Center(child: ProgressRing())),
       ),
@@ -96,7 +101,14 @@ class _AstroNakshAppState extends ConsumerState<AstroNakshApp> {
           theme: AppStyles.lightTheme,
           darkTheme: AppStyles.darkTheme,
           routerConfig: router,
+          locale: locale,
           debugShowCheckedModeBanner: false,
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocaleController.supportedLocales,
         );
       },
       data: (settings) => FluentApp.router(
@@ -108,11 +120,13 @@ class _AstroNakshAppState extends ConsumerState<AstroNakshApp> {
             : AppStyles.darkTheme,
         routerConfig: router,
         debugShowCheckedModeBanner: false,
+        locale: locale,
         localizationsDelegates: const [
-          DefaultMaterialLocalizations.delegate,
-          DefaultWidgetsLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: const [Locale('en', 'US')],
+        supportedLocales: AppLocaleController.supportedLocales,
       ),
     );
   }
