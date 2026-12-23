@@ -15,12 +15,12 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Jyotish Aura home"><span class="brand-mark">✧</span><span>JYOTISH <b>AURA</b><small>VEDIC WISDOM · MODERN CLARITY</small></span></a>
-    <nav class="nav-links" aria-label="Main navigation"><a href="#experience" data-i18n="navExperience">Experience</a><a href="#tools" data-i18n="navTools">Jyotish tools</a><a href="#privacy" data-i18n="navPrivacy">Privacy</a></nav>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#experience" data-i18n="navExperience">Experience</a><a href="#tools" data-i18n="navTools">Jyotish tools</a><a href="#plans" data-i18n="navPlans">Plans</a><a href="#faq" data-i18n="navFaq">FAQ</a><a href="#privacy" data-i18n="navPrivacy">Privacy</a></nav>
     <div class="top-actions"><label class="language-label" for="language">文</label><select id="language" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="te">తెలుగు</option></select><a class="button button-small button-outline" href="#dashboard" data-i18n="openApp">Open dashboard</a></div>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="experience">
       <div class="hero-copy">
         <div class="eyebrow"><span></span><span data-i18n="eyebrow">ANCIENT INSIGHT. A MORE MINDFUL YOU.</span></div>
@@ -59,9 +59,35 @@
       </div>
     </section>
 
-    <section class="privacy-section" id="privacy"><div class="privacy-emblem">✧</div><div><div class="eyebrow"><span></span><span data-i18n="privacyEyebrow">YOUR DETAILS, YOUR CHOICE</span></div><h2 data-i18n="privacyTitle">A more private way<br>to explore your chart.</h2><p data-i18n="privacyText">The Jyotish Aura foundation is designed around local-first birth profiles. Any future AI explanation will be opt-in, with clear disclosure before information is shared with an external service.</p></div><div class="privacy-points"><span>✓ <b data-i18n="privacyPoint1">Local-first profile design</b></span><span>✓ <b data-i18n="privacyPoint2">No AI data sharing without consent</b></span><span>✓ <b data-i18n="privacyPoint3">Core chart tools without AI</b></span></div></section>
+
+    <section class="journey-section" id="journey">
+      <div class="section-heading centered"><div class="eyebrow"><span></span><span data-i18n="journeyEyebrow">A SIMPLE WAY TO BEGIN</span></div><h2 data-i18n="journeyTitle">Your Jyotish journey, step by step.</h2><p data-i18n="journeyIntro">A clear path from learning the basics to exploring detailed chart traditions.</p></div>
+      <div class="journey-grid">
+        <article class="journey-card"><span>01</span><h3 data-i18n="journeyOneTitle">Learn the foundations</h3><p data-i18n="journeyOneText">Get familiar with signs, houses, planets and the 27 Nakshatras.</p></article>
+        <article class="journey-card"><span>02</span><h3 data-i18n="journeyTwoTitle">Explore chart systems</h3><p data-i18n="journeyTwoText">Discover Kundali, divisional charts, Dasha periods and KP concepts.</p></article>
+        <article class="journey-card"><span>03</span><h3 data-i18n="journeyThreeTitle">Reflect with context</h3><p data-i18n="journeyThreeText">Read explanations as traditional perspectives, not guaranteed predictions.</p></article>
+      </div>
+    </section>
+    <section class="plans-section" id="plans">
+      <div class="section-heading centered"><div class="eyebrow"><span></span><span data-i18n="plansEyebrow">ACCESS THAT GROWS WITH YOU</span></div><h2 data-i18n="plansTitle">Start free. Premium is planned.</h2><p data-i18n="plansIntro">The core project remains open source. Optional premium services will only launch when they are ready and clearly explained.</p></div>
+      <div class="plans-grid">
+        <article class="plan-card"><span class="plan-label" data-i18n="freeLabel">OPEN FOUNDATION</span><h3 data-i18n="freeTitle">Free</h3><div class="plan-price" data-i18n="freePrice">₹0 to use</div><p data-i18n="freeText">Explore the open-source app foundation and its available offline-first chart tools.</p><ul><li data-i18n="freePoint1">Core chart calculations</li><li data-i18n="freePoint2">Local-first profile approach</li><li data-i18n="freePoint3">No required subscription</li></ul><a class="button button-outline" href="https://github.com/vinodkumarroyal938-bot/AstroNaksh" target="_blank" rel="noopener noreferrer" data-i18n="sourceLink">View source code ↗</a></article>
+        <article class="plan-card plan-featured"><span class="plan-label" data-i18n="premiumLabel">IN DEVELOPMENT</span><h3 data-i18n="premiumTitle">Premium</h3><div class="plan-price" data-i18n="premiumPrice">Coming later</div><p data-i18n="premiumText">Planned enhanced learning and convenience features; no paid plan is currently offered.</p><ul><li data-i18n="premiumPoint1">Optional advanced reports</li><li data-i18n="premiumPoint2">Additional learning content</li><li data-i18n="premiumPoint3">Transparent pricing before launch</li></ul><span class="plan-note" data-i18n="premiumNote">Payments are not enabled on this website.</span></article>
+      </div>
+    </section>
+    <section class="faq-section" id="faq">
+      <div class="section-heading centered"><div class="eyebrow"><span></span><span data-i18n="faqEyebrow">GOOD TO KNOW</span></div><h2 data-i18n="faqTitle">A few helpful answers.</h2></div>
+      <div class="faq-list">
+        <details><summary data-i18n="faqQ1">Does this website calculate my horoscope?</summary><p data-i18n="faqA1">No. This public website introduces the project and shows a sample dashboard. Use the app for supported chart calculations.</p></details>
+        <details><summary data-i18n="faqQ2">Are the Panchang values live?</summary><p data-i18n="faqA2">No. Values shown in the dashboard preview are illustrative samples and must not be used to plan events.</p></details>
+        <details><summary data-i18n="faqQ3">Can I use Jyotish Aura for free?</summary><p data-i18n="faqA3">The project is based on an open-source GPL-3.0 foundation. Premium services are not currently available.</p></details>
+        <details><summary data-i18n="faqQ4">Are astrological predictions guaranteed?</summary><p data-i18n="faqA4">No. Astrology is a cultural and spiritual tradition, not a scientifically established method for predicting outcomes.</p></details>
+      </div>
+    </section>
+    <section class="closing-cta"><div><div class="eyebrow"><span></span><span data-i18n="closingEyebrow">EXPLORE THE PROJECT</span></div><h2 data-i18n="closingTitle">Ancient traditions. Thoughtful tools.</h2><p data-i18n="closingText">Explore the source, follow development and help shape the next chapter of Jyotish Aura.</p></div><a class="button button-gold" href="https://github.com/vinodkumarroyal938-bot/AstroNaksh" target="_blank" rel="noopener noreferrer" data-i18n="closingButton">Visit GitHub ↗</a></section>
+\n    <section class="privacy-section" id="privacy"><div class="privacy-emblem">✧</div><div><div class="eyebrow"><span></span><span data-i18n="privacyEyebrow">YOUR DETAILS, YOUR CHOICE</span></div><h2 data-i18n="privacyTitle">A more private way<br>to explore your chart.</h2><p data-i18n="privacyText">The Jyotish Aura foundation is designed around local-first birth profiles. Any future AI explanation will be opt-in, with clear disclosure before information is shared with an external service.</p></div><div class="privacy-points"><span>✓ <b data-i18n="privacyPoint1">Local-first profile design</b></span><span>✓ <b data-i18n="privacyPoint2">No AI data sharing without consent</b></span><span>✓ <b data-i18n="privacyPoint3">Core chart tools without AI</b></span></div></section>
   </main>
-  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">✧</span><span>JYOTISH <b>AURA</b><small>VEDIC WISDOM · MODERN CLARITY</small></span></a><p data-i18n="footerNote">Astrology is a cultural and spiritual tradition, not a scientifically established way to predict outcomes. Use insights for reflection, not as a substitute for professional advice.</p><span class="copyright">© <span id="year"></span> Jyotish Aura · Built on the AstroNaksh foundation</span></footer>
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">✧</span><span>JYOTISH <b>AURA</b><small>VEDIC WISDOM · MODERN CLARITY</small></span></a><p data-i18n="footerNote">Astrology is a cultural and spiritual tradition, not a scientifically established way to predict outcomes. Use insights for reflection, not as a substitute for professional advice.</p><span class="copyright">© <span id="year"></span> Jyotish Aura · <a href="https://github.com/vinodkumarroyal938-bot/AstroNaksh" target="_blank" rel="noopener noreferrer">Open-source project</a></span></footer>
   <script src="app.js"></script>
 </body>
 </html>
