@@ -28,10 +28,10 @@ Jyotish Aura is a cross-platform Vedic astrology and numerology application base
 ### Phase 2 — Website and user experience
 - [x] Create responsive Jyotish Aura public website.
 - [x] Add English, Hindi, Kannada and Telugu website translations.
-- [x] Add royal-purple and warm-gold responsive dashboard preview.
+- [x] Add royal-purple and warm-gold responsive dashboard preview.\n- [x] Add journey overview, free/premium roadmap, FAQ and project CTA sections.\n- [x] Persist website language and theme preferences locally.\n- [x] Add keyboard navigation, focus states, reduced-motion support and social metadata.
 - [x] Add GitHub Pages deployment workflow with a pull-request validation gate.
 - [x] Audit existing Flutter entry point, routes, settings persistence and dashboard/birth-input screens before localization changes.
-- [ ] Add automated localization and browser interaction tests.
+- [ ] Add automated localization and browser interaction tests.\n- [ ] Verify the website in desktop and mobile browsers before publishing.
 - [x] Add persisted English/Hindi/Kannada/Telugu locale selection and Flutter framework localization delegates.
 - [ ] Migrate app-owned strings into reviewed ARB translations; see `docs/APP_LOCALIZATION.md`.
 - [ ] Add first-run onboarding and birth-profile management.
