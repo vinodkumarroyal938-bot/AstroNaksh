@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#160d2a">
+  <meta name="description" content="Jyotish Aura — a thoughtful Vedic astrology and numerology companion, with private-first birth profiles and multilingual access.">
+  <title>Jyotish Aura — Your cosmic companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Jyotish Aura home"><span class="brand-mark">✧</span><span>JYOTISH <b>AURA</b><small>VEDIC WISDOM · MODERN CLARITY</small></span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#experience" data-i18n="navExperience">Experience</a><a href="#tools" data-i18n="navTools">Jyotish tools</a><a href="#privacy" data-i18n="navPrivacy">Privacy</a></nav>
+    <div class="top-actions"><label class="language-label" for="language">文</label><select id="language" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="te">తెలుగు</option></select><a class="button button-small button-outline" href="#dashboard" data-i18n="openApp">Open dashboard</a></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="experience">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span><span data-i18n="eyebrow">ANCIENT INSIGHT. A MORE MINDFUL YOU.</span></div>
+        <h1 data-i18n="heroTitle">Find your rhythm<br>in the <em>cosmos.</em></h1>
+        <p class="hero-description" data-i18n="heroDescription">Explore Vedic astrology, birth charts and daily celestial rhythms through a calm, beautifully considered experience.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#dashboard" data-i18n="exploreDashboard">Explore dashboard <span>↗</span></a><a class="text-link" href="#tools" data-i18n="discoverTools">Discover Jyotish tools <span>→</span></a></div>
+        <div class="trust-row"><div class="avatar-stack"><i>☼</i><i>☾</i><i>✧</i></div><span data-i18n="trustText">Built around tradition, clarity and your privacy</span></div>
+      </div>
+      <div class="cosmic-art" aria-label="Decorative celestial illustration"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="sun-core"><span>ॐ</span></div><span class="star star-a">✦</span><span class="star star-b">✧</span><span class="star star-c">✦</span><span class="planet planet-a"></span><span class="planet planet-b"></span><div class="art-caption"><span>27</span><small>NAKSHATRAS</small></div></div>
+    </section>
+
+    <section class="dashboard-section" id="dashboard">
+      <div class="section-heading"><div><div class="eyebrow"><span></span><span data-i18n="previewLabel">A GLIMPSE INSIDE</span></div><h2 data-i18n="dashboardTitle">Your day, in celestial perspective.</h2></div><span class="live-pill"><i></i><span data-i18n="previewMode">INTERACTIVE PREVIEW</span></span></div>
+      <div class="dashboard-shell">
+        <aside class="side-rail"><div class="rail-logo">✧</div><a class="rail-item active" href="#dashboard" title="Overview">⌂</a><a class="rail-item" href="#tools" title="Charts">◉</a><a class="rail-item" href="#tools" title="Panchang">☼</a><a class="rail-item" href="#privacy" title="Settings">⚙</a><div class="rail-bottom">JA</div></aside>
+        <div class="dashboard-main">
+          <div class="dash-top"><div><span class="muted tiny" data-i18n="todayLabel">TODAY'S OVERVIEW</span><h3 data-i18n="welcome">Welcome to Jyotish Aura</h3><p class="muted" id="todayDate"></p></div><div class="dash-controls"><span class="status-chip">✧ <span data-i18n="demoData">DEMO CONTENT</span></span><button class="icon-button" id="themeToggle" aria-label="Toggle colour theme">◐</button></div></div>
+          <div class="dash-grid">
+            <article class="dash-card panchang-card"><div class="card-top"><span class="card-kicker" data-i18n="panchang">DAILY PANCHANG</span><span class="card-symbol">☼</span></div><h4 data-i18n="panchangHeadline">A moment to pause<br>and find balance.</h4><p class="muted" data-i18n="panchangText">Explore the traditional elements of the day.</p><div class="panchang-stats"><div><small data-i18n="tithi">TITHI</small><b data-i18n="demoTithi">Shukla Panchami</b></div><div><small data-i18n="nakshatra">NAKSHATRA</small><b data-i18n="demoNak">Rohini</b></div><div><small data-i18n="yoga">YOGA</small><b data-i18n="demoYoga">Siddha</b></div></div><span class="demo-note" data-i18n="illustrative">Illustrative sample · not live Panchang data</span></article>
+            <article class="dash-card chart-card"><div class="card-top"><span class="card-kicker" data-i18n="birthProfile">YOUR BIRTH PROFILE</span><span class="card-symbol">◉</span></div><div class="chart-placeholder"><div class="chart-diamond"><span>✧</span><i>☉</i><b>☾</b><em>♃</em></div></div><h4 data-i18n="chartReady">Your chart begins with you.</h4><p class="muted" data-i18n="chartText">Create a local birth profile in the Jyotish Aura app to explore your chart.</p><a class="card-link" href="#tools" data-i18n="exploreCharts">Explore chart features →</a></article>
+            <article class="dash-card quick-card"><div class="card-top"><span class="card-kicker" data-i18n="quickAccess">QUICK ACCESS</span><span class="card-symbol">✦</span></div><div class="quick-links"><a href="#tools"><span>☾</span><div><b data-i18n="rashifal">Daily Rashifal</b><small data-i18n="rashifalSub">Traditional sign insights</small></div><i>↗</i></a><a href="#tools"><span>⌖</span><div><b data-i18n="kundli">Kundali & KP</b><small data-i18n="kundliSub">Birth chart exploration</small></div><i>↗</i></a><a href="#tools"><span>♡</span><div><b data-i18n="matching">Compatibility</b><small data-i18n="matchingSub">Ashtakoota matching</small></div><i>↗</i></a></div></article>
+          </div>
+        </div>
+      </div>
+      <p class="preview-disclaimer" data-i18n="previewDisclaimer">This is a visual website preview. Sample Panchang values are illustrative; live calculations and saved birth profiles belong to the Jyotish Aura application.</p>
+    </section>
+
+    <section class="tools-section" id="tools"><div class="section-heading centered"><div class="eyebrow"><span></span><span data-i18n="toolsEyebrow">EXPLORE THE TRADITIONS</span></div><h2 data-i18n="toolsTitle">A universe of Jyotish tools.</h2><p data-i18n="toolsDescription">A growing collection of classical systems and practical ways to explore them.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">◈</span><h3 data-i18n="featureKundli">Kundali & divisional charts</h3><p data-i18n="featureKundliText">Explore the birth chart and varga traditions, from D1 to deeper divisional views.</p><span class="feature-number">01</span></article>
+        <article class="feature-card"><span class="feature-icon">☾</span><h3 data-i18n="featureDasha">Nakshatra & Dasha</h3><p data-i18n="featureDashaText">Understand lunar mansions and traditional planetary-period frameworks.</p><span class="feature-number">02</span></article>
+        <article class="feature-card"><span class="feature-icon">⌖</span><h3 data-i18n="featureKP">KP astrology</h3><p data-i18n="featureKPText">Explore cusps, sub-lords and the Krishnamurti Paddhati system.</p><span class="feature-number">03</span></article>
+        <article class="feature-card"><span class="feature-icon">☼</span><h3 data-i18n="featurePanchang">Panchang & Muhurta</h3><p data-i18n="featurePanchangText">Discover traditional calendar elements and auspicious-time concepts.</p><span class="feature-number">04</span></article>
+        <article class="feature-card"><span class="feature-icon">✧</span><h3 data-i18n="featureNumerology">Vedic numerology</h3><p data-i18n="featureNumerologyText">Explore number systems with transparent calculation methods.</p><span class="feature-number">05</span></article>
+        <article class="feature-card"><span class="feature-icon">♡</span><h3 data-i18n="featureMatch">Compatibility</h3><p data-i18n="featureMatchText">Review traditional Ashtakoota matching factors as cultural guidance.</p><span class="feature-number">06</span></article>
+      </div>
+    </section>
+
+    <section class="privacy-section" id="privacy"><div class="privacy-emblem">✧</div><div><div class="eyebrow"><span></span><span data-i18n="privacyEyebrow">YOUR DETAILS, YOUR CHOICE</span></div><h2 data-i18n="privacyTitle">A more private way<br>to explore your chart.</h2><p data-i18n="privacyText">The Jyotish Aura foundation is designed around local-first birth profiles. Any future AI explanation will be opt-in, with clear disclosure before information is shared with an external service.</p></div><div class="privacy-points"><span>✓ <b data-i18n="privacyPoint1">Local-first profile design</b></span><span>✓ <b data-i18n="privacyPoint2">No AI data sharing without consent</b></span><span>✓ <b data-i18n="privacyPoint3">Core chart tools without AI</b></span></div></section>
+  </main>
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">✧</span><span>JYOTISH <b>AURA</b><small>VEDIC WISDOM · MODERN CLARITY</small></span></a><p data-i18n="footerNote">Astrology is a cultural and spiritual tradition, not a scientifically established way to predict outcomes. Use insights for reflection, not as a substitute for professional advice.</p><span class="copyright">© <span id="year"></span> Jyotish Aura · Built on the AstroNaksh foundation</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
