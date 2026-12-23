@@ -89,9 +89,9 @@ class _AstroNakshAppState extends ConsumerState<AstroNakshApp> {
         home: ScaffoldPage(content: Center(child: ProgressRing())),
       ),
       error: (err, stack) {
-        AppEnvironment.log('Error loading settings: $err\n$stack');
+        AppEnvironment.log('Error loading settings: $err\\n$stack');
         return FluentApp.router(
-          title: 'AstroNaksh',
+          title: 'Jyotish Aura',
           themeMode: ThemeMode.system,
           theme: AppStyles.lightTheme,
           darkTheme: AppStyles.darkTheme,
@@ -100,7 +100,7 @@ class _AstroNakshAppState extends ConsumerState<AstroNakshApp> {
         );
       },
       data: (settings) => FluentApp.router(
-        title: 'AstroNaksh',
+        title: 'Jyotish Aura',
         themeMode: settings.themeMode,
         theme: AppStyles.lightTheme,
         darkTheme: settings.chartSettings.useOledDark

@@ -1,11 +1,11 @@
 {
-    "name": "astronaksh",
-    "short_name": "astronaksh",
+    "name": "Jyotish Aura",
+    "short_name": "Jyotish Aura",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#171126",
+    "theme_color": "#171126",
+    "description": "Jyotish Aura — Vedic astrology, Kundali charts, KP insights, Panchang and numerology.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
