@@ -8,7 +8,7 @@ enum AppThemeMode {
   oled, // True black OLED optimized
 }
 
-/// Celestial Manuscript Design System for AstroNaksh.
+/// Celestial Manuscript Design System for Jyotish Aura.
 class AppStyles {
   // Primary & Secondary Accents
   static const Color primaryColor = Color(0xFFE6C27A); // Warm Champagne Gold
