@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jyotish/core.dart' hide HouseSystem;
 
 import '../core/app_environment.dart';
+import '../core/app_locale.dart';
 import '../core/ayanamsa_calculator.dart';
 import '../core/backup_service.dart';
 import '../core/chart_customization.dart';
@@ -232,6 +233,47 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
       ),
       children: [
+        const Text('App Language'),
+        const SizedBox(height: 8),
+        ValueListenableBuilder<Locale>(
+          valueListenable: AppLocaleController.locale,
+          builder: (context, selectedLocale, _) => Card(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                _buildLanguageOption(
+                  const Locale('en', 'US'),
+                  'English',
+                  selectedLocale,
+                ),
+                const Divider(),
+                _buildLanguageOption(
+                  const Locale('hi', 'IN'),
+                  'हिन्दी',
+                  selectedLocale,
+                ),
+                const Divider(),
+                _buildLanguageOption(
+                  const Locale('kn', 'IN'),
+                  'ಕನ್ನಡ',
+                  selectedLocale,
+                ),
+                const Divider(),
+                _buildLanguageOption(
+                  const Locale('te', 'IN'),
+                  'తెలుగు',
+                  selectedLocale,
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'Language selection is saved on this device. App-wide translations are being added progressively; some screens may still appear in English.',
+          style: TextStyle(fontSize: 12),
+        ),
+        const SizedBox(height: 24),
         const Text('App Theme'),
         const SizedBox(height: 8),
         Card(
@@ -290,6 +332,34 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildLanguageOption(
+    Locale locale,
+    String label,
+    Locale selectedLocale,
+  ) {
+    final selected = selectedLocale.languageCode == locale.languageCode;
+    return ListTile.selectable(
+      title: Text(label),
+      selected: selected,
+      leading: const Icon(FluentIcons.locale_language),
+      trailing: selected ? const Icon(FluentIcons.check_mark) : null,
+      onPressed: () async {
+        try {
+          await AppLocaleController.setLocale(locale);
+          if (mounted) {
+            _notify('Language preference saved', InfoBarSeverity.success);
+          }
+        } catch (error) {
+          _notify(
+            'Could not save language preference',
+            InfoBarSeverity.error,
+            detail: '$error',
+          );
+        }
+      },
     );
   }
 
