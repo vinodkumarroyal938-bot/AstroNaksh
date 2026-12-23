@@ -344,7 +344,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return ListTile.selectable(
       title: Text(label),
       selected: selected,
-      leading: const Icon(FluentIcons.locale_language),
+      leading: const Icon(FluentIcons.globe),
       trailing: selected ? const Icon(FluentIcons.check_mark) : null,
       onPressed: () async {
         try {
